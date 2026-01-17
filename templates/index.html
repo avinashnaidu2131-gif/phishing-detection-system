@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Phishing Detection System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="scanner">
+  <h1>🛡️ AI Phishing Detection System</h1>
+  <p>Paste suspicious URL or Email Text</p>
+
+  <textarea id="text" placeholder="Enter text here..."></textarea>
+  <button onclick="scan()">Analyze</button>
+
+  <div id="result"></div>
+
+  <a href="/dashboard">Open SOC Dashboard</a>
+</div>
+
+<script>
+function scan() {
+  const text = document.getElementById("text").value;
+
+  fetch("/scan", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body: "text=" + encodeURIComponent(text)
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("result").innerHTML =
+      `<h3>Result: ${data.result}</h3>
+       <h4>Risk Score: ${data.risk}%</h4>`;
+  });
+}
+</script>
+
+</body>
+</html>

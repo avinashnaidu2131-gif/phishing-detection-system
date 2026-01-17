@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enterprise SOC | Phishing Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>SOC Panel</h2>
+        <ul>
+            <li class="active">Threat Scanner</li>
+            <li>Scan Logs</li>
+            <li>Threat Intelligence</li>
+            <li>System Status</li>
+            <li>Settings</li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <div class="header">
+            <h1>Phishing Detection Dashboard</h1>
+            <span>Security Operations Center</span>
+        </div>
+
+        <!-- Scan Panel -->
+        <div class="card">
+            <h3>Scan URL / Email Content</h3>
+            <form method="POST">
+                <input type="text" name="text" placeholder="Paste URL or email message here..." required>
+                <button type="submit">Run Security Scan</button>
+            </form>
+        </div>
+
+        <!-- Result Cards -->
+        {% if prediction %}
+        <div class="stats">
+            <div class="stat-box {% if threat == 'High' %}danger{% else %}safe{% endif %}">
+                <h4>Status</h4>
+                <p>{{ prediction }}</p>
+            </div>
+            <div class="stat-box">
+                <h4>Threat Level</h4>
+                <p>{{ threat }}</p>
+            </div>
+            <div class="stat-box">
+                <h4>Confidence</h4>
+                <p>{{ confidence }}%</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Logs Table -->
+        <div class="card">
+            <h3>Recent Scan Activity</h3>
+            <table>
+                <tr>
+                    <th>Time</th>
+                    <th>Input</th>
+                    <th>Status</th>
+                    <th>Confidence</th>
+                </tr>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log.time }}</td>
+                    <td>{{ log.input }}</td>
+                    <td>{{ log.status }}</td>
+                    <td>{{ log.confidence }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
+
+
